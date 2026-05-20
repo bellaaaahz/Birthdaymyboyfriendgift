@@ -3,53 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Love Quiz</title>
+  <title>Little Questions</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body class="game-page">
 
   <div class="game-container">
-    <p class="quiz-kicker">A little test before the final surprise</p>
-    <h1>Love Quiz &hearts;</h1>
-    <p class="quiz-intro">Answer everything correctly to unlock our memories.</p>
 
-    <div class="quiz-card" id="quizCard">
-      <div class="quiz-progress">
-        <span id="questionCount">Question 1 of 5</span>
-        <span id="quizScore">0 correct</span>
+    <h1>Little Questions For You ❤️</h1>
+    <p>No wrong answer, just answer with your heart.</p>
+
+    <div class="quiz-box">
+
+      <h2 id="question"></h2>
+
+      <div class="answers">
+        <button onclick="nextQuestion()"></button>
+        <button onclick="nextQuestion()"></button>
+        <button onclick="nextQuestion()"></button>
+        <button onclick="nextQuestion()"></button>
       </div>
 
-      <h2 id="quizQuestion">Loading question...</h2>
-
-      <div class="answer-grid" id="answerGrid"></div>
-
-      <p class="quiz-feedback" id="quizFeedback"></p>
-
-      <button class="quiz-next hidden" id="quizNextBtn" type="button">
-        Next Question
-      </button>
     </div>
 
-    <div class="quiz-result hidden" id="quizResult">
-      <h2>You passed my love test &hearts;</h2>
-      <p>Okay birthday boy, now you can open the last surprise.</p>
-      <a href="memories.html" class="next-button" id="memoryBtn">
-        Unlock Our Memories &rarr;
-      </a>
-    </div>
+    <a href="memories.html" class="next-button hidden" id="memoryBtn">
+      Open Our Memories →
+    </a>
+
   </div>
 
+  <!-- MUSIC PLAYER -->
   <div class="music-player">
-    <img src="images/cover.jpg" class="song-cover" alt="Song Cover">
+    <img src="images/cover.jpg" class="song-cover">
+
     <div class="song-info">
       <p id="songTitle">Bermuara</p>
       <span id="songArtist">Rizky Febian ft. Mahalini</span>
     </div>
-    <button id="playPauseBtn" class="music-control" aria-label="Play or pause music">&#9654;</button>
-    <button id="nextBtn" class="music-control" aria-label="Next song">&#9197;</button>
+
+    <button id="playPauseBtn" class="music-control">▶</button>
+    <button id="nextBtn" class="music-control">⏭</button>
   </div>
 
   <audio id="bgMusic"></audio>
+
   <script src="script.js"></script>
+
 </body>
 </html>
