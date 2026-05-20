@@ -1,18 +1,20 @@
+// SONG PLAYLIST
+
 const songs = [
     {
         title: "Bermuara",
         artist: "Rizky Febian ft. Mahalini",
-        src: "songs/bermaura.mp3"
+        src: "songs/bermuara.mp3"
     },
     {
-        title: "Mencintaimu",
-        artist: "Mahalini",
-        src: "songs/mencintaimu.mp3"
+        title: "Song 2",
+        artist: "Your Favourite Song",
+        src: "songs/song2.mp3"
     },
     {
-        title: "Daisies",
-        artist: "Justin Bieber",
-        src: "songs/daisies.mp3"
+        title: "Song 3",
+        artist: "Another Memory",
+        src: "songs/song3.mp3"
     }
 ];
 
@@ -26,181 +28,180 @@ let songIndex = Number(localStorage.getItem("songIndex")) || 0;
 let isPlaying = false;
 
 function loadSong(index){
+    if(!audio) return;
+
     audio.src = songs[index].src;
-    songTitle.textContent = songs[index].title;
-    songArtist.textContent = songs[index].artist;
+
+    if(songTitle){
+        songTitle.textContent = songs[index].title;
+    }
+
+    if(songArtist){
+        songArtist.textContent = songs[index].artist;
+    }
+
     localStorage.setItem("songIndex", index);
 }
 
 function playSong(){
     audio.play();
+
     isPlaying = true;
-    playPauseBtn.textContent = "Pause";
-    localStorage.setItem("isPlaying", "true");
+
+    if(playPauseBtn){
+        playPauseBtn.textContent = "❚❚";
+    }
 }
 
 function pauseSong(){
     audio.pause();
+
     isPlaying = false;
-    playPauseBtn.textContent = "Play";
-    localStorage.setItem("isPlaying", "false");
+
+    if(playPauseBtn){
+        playPauseBtn.textContent = "▶";
+    }
 }
 
-playPauseBtn.addEventListener("click", () => {
-    if(isPlaying){
-        pauseSong();
-    }else{
+if(playPauseBtn){
+    playPauseBtn.addEventListener("click", () => {
+        if(isPlaying){
+            pauseSong();
+        }else{
+            playSong();
+        }
+    });
+}
+
+if(nextBtn){
+    nextBtn.addEventListener("click", () => {
+        songIndex++;
+
+        if(songIndex >= songs.length){
+            songIndex = 0;
+        }
+
+        loadSong(songIndex);
         playSong();
-    }
-});
+    });
+}
 
-nextBtn.addEventListener("click", () => {
-    songIndex++;
-    if(songIndex >= songs.length){
-        songIndex = 0;
-    }
+if(audio){
+    audio.addEventListener("ended", () => {
+        songIndex++;
+
+        if(songIndex >= songs.length){
+            songIndex = 0;
+        }
+
+        loadSong(songIndex);
+        playSong();
+    });
+
     loadSong(songIndex);
-    playSong();
-});
+}
 
-audio.addEventListener("ended", () => {
-    songIndex++;
-    if(songIndex >= songs.length){
-        songIndex = 0;
-    }
-    loadSong(songIndex);
-    playSong();
-});
 
-loadSong(songIndex);
-
-/* LETTER PAGE FUNCTION */
+// LETTER PAGE FUNCTION
 
 function openLetter(){
     const paper = document.getElementById("paper");
-    const letterNextBtn = document.getElementById("letterNextBtn");
+
     if(paper){
         paper.style.display = "block";
     }
-    if(letterNextBtn){
-        letterNextBtn.classList.remove("hidden");
-    }
 }
 
-/* LOVE QUIZ */
 
-const quizQuestions = [
+// ROMANTIC QUIZ GAME
+
+const questions = [
     {
-        question: "Who fell in love first?",
-        answers: ["ME", "You", "Both together", "Still not sure"],
-        correct: 0,
-        hint: "Of course it is all for your birthday, sayang."
+        question: "What makes our relationship special? ❤️",
+        answers: [
+            "Everything",
+            "The way we understand each other",
+            "Our memories together",
+            "You and me forever"
+        ]
     },
     {
-        question: "What is my favourite thing about your girlfriend?",
-        answers: ["face", "voice", "personality", "all about your girlfriend"],
-        correct: 0,
-        hint: "You are the person I keep choosing."
+        question: "What do you love the most about us? 🖤",
+        answers: [
+            "Our late night talks",
+            "Our memories",
+            "Our love",
+            "Everything about us"
+        ]
     },
     {
-        question: "before sleep, apa yang selalu bella buat?",
-        answers: ["main game", "Ignore you", "call you", "melan"],
-        correct: 0,
-        hint: "Even on hard days, I am still on your side."
+        question: "What should we do together again soon? 😌",
+        answers: [
+            "Go on a date",
+            "Take more pictures",
+            "Watch movies together",
+            "Everything together"
+        ]
     },
     {
-        question: "Favorite song bella?",
-        answers: ["Bermuara", "Daisies", "Mencintaimu", "Perfect"],
-        correct: 0,
-        hint: "Look at the player title."
+        question: "How much do you think I love you? ❤️",
+        answers: [
+            "So much",
+            "Endlessly",
+            "More every day",
+            "More than words"
+        ]
     },
     {
-        question: "What unlocks after you pass this quiz?",
-        answers: ["Our memories", "foods", "gifts", "Nothing"],
-        correct: 0,
-        hint: "The best part is waiting after this."
+        question: "Will you stay with me forever? 🖤",
+        answers: [
+            "Always",
+            "Of course",
+            "Forever",
+            "Yes ❤️"
+        ]
     }
 ];
 
-const quizCard = document.getElementById("quizCard");
-const questionCount = document.getElementById("questionCount");
-const quizScore = document.getElementById("quizScore");
-const quizQuestion = document.getElementById("quizQuestion");
-const answerGrid = document.getElementById("answerGrid");
-const quizFeedback = document.getElementById("quizFeedback");
-const quizNextBtn = document.getElementById("quizNextBtn");
-const quizResult = document.getElementById("quizResult");
-
 let currentQuestion = 0;
-let correctAnswers = 0;
-let answeredCurrentQuestion = false;
 
-if(quizCard){
-    showQuestion();
-}
+const questionText = document.getElementById("question");
+const answerButtons = document.querySelectorAll(".answers button");
+const memoryBtn = document.getElementById("memoryBtn");
 
-function showQuestion(){
-    const current = quizQuestions[currentQuestion];
-    answeredCurrentQuestion = false;
-    questionCount.textContent = `Question ${currentQuestion + 1} of ${quizQuestions.length}`;
-    quizScore.textContent = `${correctAnswers} correct`;
-    quizQuestion.textContent = current.question;
-    quizFeedback.textContent = "";
-    quizFeedback.className = "quiz-feedback";
-    quizNextBtn.classList.add("hidden");
-    answerGrid.innerHTML = "";
+function loadQuestion(){
+    if(!questionText) return;
 
-    current.answers.forEach((answer, index) => {
-        const button = document.createElement("button");
-        button.className = "answer-button";
-        button.type = "button";
-        button.textContent = answer;
-        button.addEventListener("click", () => chooseAnswer(index));
-        answerGrid.appendChild(button);
+    questionText.textContent = questions[currentQuestion].question;
+
+    answerButtons.forEach((button, index) => {
+        button.textContent = questions[currentQuestion].answers[index];
     });
 }
 
-function chooseAnswer(index){
-    if(answeredCurrentQuestion){
-        return;
-    }
+function nextQuestion(){
+    currentQuestion++;
 
-    answeredCurrentQuestion = true;
-    const current = quizQuestions[currentQuestion];
-    const answerButtons = answerGrid.querySelectorAll(".answer-button");
-
-    answerButtons.forEach((button, buttonIndex) => {
-        button.disabled = true;
-        if(buttonIndex === current.correct){
-            button.classList.add("correct");
-        }
-        if(buttonIndex === index && index !== current.correct){
-            button.classList.add("wrong");
-        }
-    });
-
-    if(index === current.correct){
-        correctAnswers++;
-        quizScore.textContent = `${correctAnswers} correct`;
-        quizFeedback.textContent = "Correct. You know me well.";
-        quizFeedback.classList.add("good");
-        quizNextBtn.textContent = currentQuestion === quizQuestions.length - 1 ? "Unlock Surprise" : "Next Question";
-        quizNextBtn.classList.remove("hidden");
+    if(currentQuestion < questions.length){
+        loadQuestion();
     }else{
-        quizFeedback.textContent = current.hint;
-        quizFeedback.classList.add("soft");
-        setTimeout(showQuestion, 1300);
+        const quizBox = document.querySelector(".quiz-box");
+
+        quizBox.innerHTML = `
+            <h2>
+              No matter what your answers are,<br>
+              thank you for loving me ❤️
+            </h2>
+
+            <p class="final-game-text">
+              Every answer still leads back to us.
+            </p>
+        `;
+
+        memoryBtn.classList.remove("hidden");
     }
 }
 
-if(quizNextBtn){
-    quizNextBtn.addEventListener("click", () => {
-        currentQuestion++;
-        if(currentQuestion >= quizQuestions.length){
-            quizCard.classList.add("hidden");
-            quizResult.classList.remove("hidden");
-        }else{
-            showQuestion();
-        }
-    });
+if(questionText){
+    loadQuestion();
 }
